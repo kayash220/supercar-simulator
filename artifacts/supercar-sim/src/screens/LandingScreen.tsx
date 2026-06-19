@@ -91,6 +91,13 @@ export function LandingScreen() {
           </span>
         </div>
 
+        {/* Build proof — confirms the correct files are rendering */}
+        <div className="mt-4">
+          <span className="px-3 py-1 bg-[#39ff14]/15 border border-[#39ff14]/50 rounded font-mono text-xs uppercase tracking-[0.25em] text-[#39ff14] shadow-[0_0_12px_rgba(57,255,20,0.4)]">
+            ✓ Milestone 2 Wired
+          </span>
+        </div>
+
         {/* CTA */}
         <div
           className="mt-14 flex flex-col items-center gap-4"
@@ -103,12 +110,18 @@ export function LandingScreen() {
             variant="primary"
             size="xl"
             neon
-            onClick={() => setScreen("menu")}
+            onClick={() => setScreen("game")}
           >
             Enter Game
           </GameButton>
+          <button
+            onClick={() => setScreen("menu")}
+            className="font-mono text-xs text-white/40 hover:text-[#00e5ff] uppercase tracking-widest transition-colors cursor-pointer"
+          >
+            or open Main Menu →
+          </button>
           <span className="font-mono text-xs text-white/25 uppercase tracking-widest">
-            Press Enter or click to start
+            Press Enter to drop into the 3D scene
           </span>
         </div>
       </div>

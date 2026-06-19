@@ -15,3 +15,10 @@ Verify via typecheck + reading code + browser console logs (look for real WebGL
 errors from the *user's* session, not agent screenshot sessions). Real user
 browsers do support WebGL. Always ship a WebGL availability check + error-boundary
 fallback so users without WebGL get a clear message instead of a blank canvas.
+
+## Timed boot loaders + app_preview screenshots
+Each `screenshot` (app_preview) navigates the page fresh, so a timed boot/splash
+screen (e.g. a 2s LoadingScreen) is re-triggered on every capture — you'll keep
+seeing the loader at an early % and never the post-loader screen. Don't mistake
+this for a "stuck loader" bug. Verify post-loader UI by reading code/routing
+instead, or temporarily shorten the loader only if truly necessary.

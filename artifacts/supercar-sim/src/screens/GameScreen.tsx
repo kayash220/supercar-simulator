@@ -80,10 +80,18 @@ export function GameScreen() {
 
       {/* In-game HUD overlay */}
       <div className="absolute inset-0 z-20 pointer-events-none">
+        {/* Top-center: unmissable scene-active banner */}
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 glass-panel-dark px-5 py-2 rounded-full border border-[#39ff14]/40 shadow-[0_0_14px_rgba(57,255,20,0.35)]">
+          <span className="w-2 h-2 rounded-full bg-[#39ff14] pulse-glow shadow-[0_0_8px_#39ff14]" />
+          <p className="font-mono text-sm uppercase tracking-[0.3em] text-[#39ff14] font-bold">
+            3D Scene Active
+          </p>
+        </div>
+
         {/* Top-left: Back to Title button */}
         <div className="absolute top-4 left-4 pointer-events-auto">
           <GameButton variant="primary" size="sm" onClick={() => setScreen("menu")}>
-            ← Back to Title
+            ← Back to Menu
           </GameButton>
         </div>
 

@@ -16,7 +16,7 @@ export default function App() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Enter" && screen === "landing") {
-        setScreen("menu");
+        setScreen("game");
       }
       if (e.key === "Escape" && screen === "menu") {
         setScreen("landing");
