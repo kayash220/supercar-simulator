@@ -3,6 +3,7 @@ import { Lighting, SceneFog } from "./world/Lighting";
 import { RaceTrack } from "./track/RaceTrack";
 import { Environment } from "./world/Environment";
 import { CarController } from "./vehicles/CarController";
+import { AiField } from "./vehicles/AiField";
 import { ChaseCamera } from "./camera/ChaseCamera";
 import { createVehicleState, type VehicleState } from "./vehicles/vehiclePhysics";
 
@@ -25,6 +26,7 @@ export function GameRoot({ carColor }: { carColor?: string }) {
       <RaceTrack />
       <Environment />
       <CarController vehicle={vehicle} color={carColor} />
+      <AiField playerColor={carColor ?? "#00e5ff"} />
     </>
   );
 }

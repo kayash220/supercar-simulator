@@ -116,6 +116,19 @@ const SEGMENTS: Segment[] = CENTERLINE.map((p, i) => {
   return { ax: p.x, az: p.z, dx: dx / len, dz: dz / len, len, nx: -dz / len, nz: dx / len };
 });
 
+// Cumulative arc length at the START of each segment, plus total loop length.
+// Used to convert a world position into a 0..TRACK_LENGTH "distance around the
+// circuit" value (for AI pacing, the minimap, and position ranking).
+const CUMULATIVE: number[] = new Array(SEGMENTS.length);
+export const TRACK_LENGTH: number = (() => {
+  let acc = 0;
+  for (let i = 0; i < SEGMENTS.length; i++) {
+    CUMULATIVE[i] = acc;
+    acc += SEGMENTS[i].len;
+  }
+  return acc;
+})();
+
 export const GATES: Gate[] = Array.from({ length: GATE_COUNT }, (_, k) => {
   const idx = Math.round((k / GATE_COUNT) * N) % N;
   const s = SEGMENTS[idx];
@@ -181,3 +194,69 @@ export function constrainToTrack(m: Movable): void {
     m.velZ *= 0.9;
   }
 }
+
+/**
+ * Projects a world position onto the centerline and returns how far around the
+ * loop that nearest point is, as an arc length in [0, TRACK_LENGTH). This is the
+ * shared "distance around the circuit" used for position ranking.
+ */
+export function projectProgress(px: number, pz: number): number {
+  let bestD2 = Infinity;
+  let bestProg = 0;
+  for (let i = 0; i < SEGMENTS.length; i++) {
+    const s = SEGMENTS[i];
+    let t = (px - s.ax) * s.dx + (pz - s.az) * s.dz;
+    if (t < 0) t = 0;
+    else if (t > s.len) t = s.len;
+    const cx = s.ax + s.dx * t;
+    const cz = s.az + s.dz * t;
+    const ddx = px - cx;
+    const ddz = pz - cz;
+    const d2 = ddx * ddx + ddz * ddz;
+    if (d2 < bestD2) {
+      bestD2 = d2;
+      bestProg = CUMULATIVE[i] + t;
+    }
+  }
+  return bestProg;
+}
+
+export interface PathSample {
+  x: number;
+  z: number;
+  tx: number; // unit tangent (forward)
+  tz: number;
+  nx: number; // unit normal (across track)
+  nz: number;
+}
+
+/**
+ * Fills `out` with the centerline point, tangent, and normal at arc length `s`
+ * (wrapped into the loop). Writes into a caller-supplied object so the per-frame
+ * AI path-following stays allocation-free.
+ */
+export function samplePath(s: number, out: PathSample): PathSample {
+  let sm = s % TRACK_LENGTH;
+  if (sm < 0) sm += TRACK_LENGTH;
+  let idx = SEGMENTS.length - 1;
+  for (let k = 0; k < SEGMENTS.length; k++) {
+    const start = CUMULATIVE[k];
+    if (sm >= start && sm < start + SEGMENTS[k].len) {
+      idx = k;
+      break;
+    }
+  }
+  const seg = SEGMENTS[idx];
+  const t = sm - CUMULATIVE[idx];
+  out.x = seg.ax + seg.dx * t;
+  out.z = seg.az + seg.dz * t;
+  out.tx = seg.dx;
+  out.tz = seg.dz;
+  out.nx = seg.nx;
+  out.nz = seg.nz;
+  return out;
+}
+
+// Arc length of the grid start position (a touch before the start/finish line).
+// AI cars and the player share this baseline so their progress is comparable.
+export const START_ALONG = projectProgress(START_X, START_Z);

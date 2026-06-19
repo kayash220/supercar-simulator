@@ -36,11 +36,14 @@ interface RaceStore {
   finalTime: number | null;
   bestTime: number | null;
   isNewBest: boolean;
+  finalPosition: number | null; // finishing place (1-based)
+  totalRacers: number; // field size at finish
 
   setCountdown: (n: number) => void;
   beginRace: () => void;
   passCheckpoint: () => void;
   completeLap: () => void;
+  setFinalPosition: (position: number, total: number) => void;
   restart: () => void;
 }
 
@@ -56,6 +59,8 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
   finalTime: null,
   bestTime: loadBest(),
   isNewBest: false,
+  finalPosition: null,
+  totalRacers: 1,
 
   setCountdown: (n) => set({ countdown: n }),
 
@@ -87,6 +92,8 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
     });
   },
 
+  setFinalPosition: (position, total) => set({ finalPosition: position, totalRacers: total }),
+
   restart: () =>
     set((s) => ({
       raceId: s.raceId + 1,
@@ -97,6 +104,7 @@ export const useRaceStore = create<RaceStore>((set, get) => ({
       startTime: 0,
       finalTime: null,
       isNewBest: false,
+      finalPosition: null,
     })),
 }));
 

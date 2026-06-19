@@ -12,6 +12,9 @@ import { RaceManager } from "@/game/race/RaceManager";
 import { RaceHUD } from "@/ui/race/RaceHUD";
 import { Countdown } from "@/ui/race/Countdown";
 import { RaceCompleteScreen } from "@/ui/race/RaceCompleteScreen";
+import { PositionIndicator } from "@/ui/race/PositionIndicator";
+import { Minimap } from "@/ui/race/Minimap";
+import { RaceFeedback } from "@/ui/race/RaceFeedback";
 
 const CAR_COLORS: Record<string, string> = {
   "phantom-gt": "#00e5ff",
@@ -90,6 +93,15 @@ export function GameScreen() {
       <div className="absolute inset-0 z-20 pointer-events-none">
         {/* Top-center: live race readout */}
         <RaceHUD />
+
+        {/* Left-center: live position (P1 / 4) */}
+        <PositionIndicator />
+
+        {/* Bottom-center: circuit minimap with live car blips */}
+        <Minimap />
+
+        {/* Center: transient checkpoint / lap call-outs */}
+        <RaceFeedback />
 
         {/* Top-left: Back to Title button */}
         <div className="absolute top-4 left-4 pointer-events-auto">

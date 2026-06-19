@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useRaceStore } from "./raceStore";
+import { resetField } from "./racers";
 
 /**
  * Non-visual controller that owns race lifecycle timing. On mount (and whenever
@@ -15,6 +16,7 @@ export function RaceManager() {
   const raceId = useRaceStore((s) => s.raceId);
 
   useEffect(() => {
+    resetField(); // clear finishing places from the previous race
     const { setCountdown, beginRace } = useRaceStore.getState();
     setCountdown(3);
     const timers: ReturnType<typeof setTimeout>[] = [
