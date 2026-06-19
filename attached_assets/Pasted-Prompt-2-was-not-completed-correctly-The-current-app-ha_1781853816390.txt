@@ -1,0 +1,56 @@
+Prompt 2 was not completed correctly.
+
+The current app has a nice title/menu UI, but when I enter the game I do not clearly see a real fullscreen 3D React Three Fiber game scene with a road, ground, barriers, environment, lights, and placeholder car.
+
+Please fix Milestone 2 properly.
+
+Goal:
+When I click ENTER GAME or PLAY, I must enter an actual fullscreen 3D scene rendered with React Three Fiber Canvas.
+
+Required visible result:
+1. The title screen has an ENTER GAME or PLAY button.
+2. Clicking it switches to a real game scene, not another stats/menu screen.
+3. The real game scene must visibly show:
+   - A long road surface
+   - Ground plane
+   - Side barriers
+   - Simple city blocks/buildings
+   - Neon/sunset/dark racing mood
+   - Lighting
+   - Fog or sky/background
+   - A simple 3D placeholder supercar made from boxes/meshes
+4. The placeholder car must be inside the 3D Canvas, not an SVG or flat UI drawing.
+5. Add a small in-game HUD overlay that says:
+   - Milestone 2: 3D Scene Active
+   - Static car placeholder
+   - Press ESC or click Back to return
+6. Add a Back to Title button over the 3D scene.
+7. Make sure the 3D canvas fills the screen.
+8. Make sure CSS height/width does not collapse the Canvas.
+9. Fix all TypeScript, import, dependency, and runtime errors.
+
+Important:
+- Do not move to Prompt 3 yet.
+- Do not add driving physics yet.
+- Do not add multiplayer.
+- Do not just create another menu screen.
+- Do not use only a 2D/SVG car image.
+- I need an actual visible 3D road scene in the browser.
+- Keep the existing landing page design if it works.
+
+Please create or fix these files:
+- src/game/GameCanvas.tsx
+- src/game/GameRoot.tsx
+- src/game/world/TestTrack.tsx
+- src/game/world/Lighting.tsx
+- src/game/world/Environment.tsx
+- src/game/vehicles/CarModel.tsx
+- src/ui/screens/MainMenu.tsx or the current title/menu file
+- src/App.tsx if needed for screen switching
+
+After finishing, tell me:
+1. Exactly which button opens the 3D scene.
+2. Exactly what I should see on screen.
+3. What files changed.
+4. Whether this is real React Three Fiber Canvas or a fallback.
+5. Known limitations.

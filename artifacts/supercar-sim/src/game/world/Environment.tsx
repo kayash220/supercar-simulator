@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ROAD_LENGTH, ROAD_WIDTH } from "./Track";
+import { ROAD_LENGTH, ROAD_WIDTH } from "./TestTrack";
 
 const NEON = ["#00e5ff", "#a855f7", "#ff2d55", "#ffd700"];
 
@@ -24,10 +24,10 @@ interface Building {
 }
 
 /**
- * Decorative skyline flanking both sides of the road, receding into the fog.
- * Buildings are dark with a single emissive neon accent band — cheap and cinematic.
+ * Decorative neon skyline flanking both sides of the road, receding into fog.
+ * Buildings are dark with emissive neon accent bands — cheap and cinematic.
  */
-export function CityEnvironment() {
+export function Environment() {
   const buildings = useMemo<Building[]>(() => {
     const rand = mulberry32(1337);
     const items: Building[] = [];
@@ -39,7 +39,7 @@ export function CityEnvironment() {
           const depth = sideBase + row * 16 + rand() * 6;
           const w = 5 + rand() * 7;
           const d = 5 + rand() * 7;
-          const h = 10 + rand() * 48 + row * 6;
+          const h = 12 + rand() * 50 + row * 6;
           items.push({
             x: side * depth + (rand() - 0.5) * 4,
             z: z + (rand() - 0.5) * 6,
@@ -60,31 +60,17 @@ export function CityEnvironment() {
         <group key={i} position={[b.x, b.h / 2, b.z]}>
           <mesh castShadow receiveShadow>
             <boxGeometry args={[b.w, b.h, b.d]} />
-            <meshStandardMaterial
-              color={"#0c0c16"}
-              metalness={0.5}
-              roughness={0.5}
-            />
+            <meshStandardMaterial color={"#0c0c16"} metalness={0.5} roughness={0.5} />
           </mesh>
           {/* Neon accent band near the top */}
           <mesh position={[0, b.h / 2 - 1.5, b.d / 2 + 0.05]}>
             <planeGeometry args={[b.w * 0.7, 0.4]} />
-            <meshStandardMaterial
-              color={b.color}
-              emissive={b.color}
-              emissiveIntensity={2}
-              toneMapped={false}
-            />
+            <meshStandardMaterial color={b.color} emissive={b.color} emissiveIntensity={2} toneMapped={false} />
           </mesh>
           {/* Vertical accent edge */}
-          <mesh position={[b.w / 2 + 0.02, 0, 0]}>
+          <mesh position={[b.w / 2 + 0.02, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
             <planeGeometry args={[b.d * 0.9, 0.25]} />
-            <meshStandardMaterial
-              color={b.color}
-              emissive={b.color}
-              emissiveIntensity={1.4}
-              toneMapped={false}
-            />
+            <meshStandardMaterial color={b.color} emissive={b.color} emissiveIntensity={1.4} toneMapped={false} />
           </mesh>
         </group>
       ))}

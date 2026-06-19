@@ -1,0 +1,1 @@
+- [WebGL screenshots](webgl-screenshots.md) — headless screenshot tool has no GPU; R3F/Three scenes render blank there even when correct. Don't judge 3D from screenshots.

@@ -2,22 +2,21 @@ import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-interface CarProps {
+interface CarModelProps {
   color?: string;
   position?: [number, number, number];
 }
 
 /**
- * Low-poly placeholder supercar built from primitives.
- * No physics yet (Milestone 3) — it just sits on the start line with a subtle
- * idle bob and glowing underglow for the cinematic shots.
+ * Low-poly placeholder supercar built entirely from primitive meshes (boxes +
+ * cylinders) — rendered INSIDE the R3F Canvas, not an SVG. No physics yet
+ * (Milestone 3); it just idles on the start line with a subtle bob + underglow.
  */
-export function Car({ color = "#00e5ff", position = [0, 0, 0] }: CarProps) {
+export function CarModel({ color = "#00e5ff", position = [0, 0, 0] }: CarModelProps) {
   const group = useRef<THREE.Group>(null);
 
   useFrame((state) => {
     if (!group.current) return;
-    // Gentle idle bob.
     group.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 1.5) * 0.04;
   });
 
@@ -38,11 +37,7 @@ export function Car({ color = "#00e5ff", position = [0, 0, 0] }: CarProps) {
       {/* Cabin */}
       <mesh position={[0, 0.95, -0.2]} castShadow>
         <boxGeometry args={[1.7, 0.55, 2]} />
-        <meshStandardMaterial
-          color={"#02060a"}
-          metalness={0.95}
-          roughness={0.1}
-        />
+        <meshStandardMaterial color={"#02060a"} metalness={0.95} roughness={0.1} />
       </mesh>
 
       {/* Hood accent */}
@@ -104,7 +99,6 @@ function Wheel({ position }: { position: [number, number, number] }) {
         <cylinderGeometry args={[0.38, 0.38, 0.35, 20]} />
         <meshStandardMaterial color={"#0a0a0f"} metalness={0.3} roughness={0.8} />
       </mesh>
-      {/* Rim accent */}
       <mesh position={[0, 0.18, 0]}>
         <cylinderGeometry args={[0.2, 0.2, 0.04, 16]} />
         <meshStandardMaterial color={"#00e5ff"} emissive={"#00e5ff"} emissiveIntensity={1.5} toneMapped={false} />
