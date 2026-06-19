@@ -43,6 +43,7 @@ export function LoadingScreen({
       const t = setTimeout(onComplete, 300);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [progress, onComplete]);
 
   return (
