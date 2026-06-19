@@ -8,9 +8,10 @@ interface CarModelProps {
 }
 
 /**
- * Low-poly placeholder supercar built entirely from primitive meshes (boxes +
- * cylinders) — rendered INSIDE the R3F Canvas, not an SVG. No physics yet
- * (Milestone 3); it just idles on the start line with a subtle bob + underglow.
+ * Low-poly supercar built entirely from primitive meshes (boxes +
+ * cylinders) — rendered INSIDE the R3F Canvas, not an SVG. Pure visual model:
+ * it is positioned/rotated by its parent CarController and only adds a subtle
+ * idle bob + underglow of its own.
  */
 export function CarModel({ color = "#00e5ff", position = [0, 0, 0] }: CarModelProps) {
   const group = useRef<THREE.Group>(null);

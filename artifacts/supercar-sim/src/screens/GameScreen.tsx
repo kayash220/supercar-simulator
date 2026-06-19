@@ -7,6 +7,7 @@ import {
   WebGLFallback,
   isWebGLAvailable,
 } from "@/game/WebGLFallback";
+import { GameHUD } from "@/ui/hud/GameHUD";
 
 const CAR_COLORS: Record<string, string> = {
   "phantom-gt": "#00e5ff",
@@ -108,30 +109,8 @@ export function GameScreen() {
           </p>
         </div>
 
-        {/* Bottom-left: status HUD with the required text */}
-        <div className="absolute bottom-4 left-4 glass-panel-dark px-5 py-3 rounded border border-[#00e5ff]/20">
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00e5ff] pulse-glow shadow-[0_0_6px_#00e5ff]" />
-            <p className="font-mono text-xs uppercase tracking-widest neon-text-cyan">
-              Milestone 2: 3D Scene Active
-            </p>
-          </div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-            Static car placeholder
-          </p>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-            Press <span className="text-[#00e5ff]">ESC</span> or click{" "}
-            <span className="text-[#00e5ff]">Back</span> to return
-          </p>
-        </div>
-
-        {/* Bottom-right: next milestone hint */}
-        <div className="absolute bottom-4 right-4 glass-panel-dark px-4 py-2 rounded">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-white/40">
-            Driving controls arrive in{" "}
-            <span className="text-[#a855f7]">Milestone 3</span>
-          </p>
-        </div>
+        {/* Speed / nitro readouts + controls cheat-sheet */}
+        <GameHUD />
       </div>
     </div>
   );
