@@ -1,1 +1,2 @@
 - [WebGL screenshots](webgl-screenshots.md) — headless screenshot tool has no GPU; R3F/Three scenes render blank there even when correct. Don't judge 3D from screenshots.
+- [Supercar race architecture](supercar-race-architecture.md) — track is a centerline polyline; collision + checkpoints + road mesh all derive from it. Conventions for extending the circuit/race.

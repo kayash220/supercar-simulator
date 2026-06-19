@@ -1,4 +1,4 @@
-import { ROAD_WIDTH, ROAD_LENGTH } from "../world/TestTrack";
+import { START_X, START_Z, START_HEADING } from "../track/trackData";
 import type { DrivingInput } from "../core/input";
 
 /**
@@ -27,13 +27,6 @@ const NITRO_DRAIN = 32; // per second while boosting
 const NITRO_REGEN = 13; // per second otherwise
 const MAX_NITRO = 100;
 
-const X_LIMIT = ROAD_WIDTH / 2 - 1.2; // keep the car on the asphalt
-const Z_LIMIT = ROAD_LENGTH / 2 - 6; // ends of the straight
-
-export const START_X = 0;
-export const START_Z = 12;
-export const START_HEADING = Math.PI; // face down the long road (-z)
-
 export interface VehicleState {
   posX: number;
   posZ: number;
@@ -45,6 +38,7 @@ export interface VehicleState {
   drifting: boolean;
   boosting: boolean;
   steer: number; // -1..1 visual steering amount
+  resetCount: number; // bumped on every reset so consumers can resync
 }
 
 export function createVehicleState(): VehicleState {
@@ -59,6 +53,7 @@ export function createVehicleState(): VehicleState {
     drifting: false,
     boosting: false,
     steer: 0,
+    resetCount: 0,
   };
 }
 
@@ -73,6 +68,7 @@ export function resetVehicle(s: VehicleState): void {
   s.drifting = false;
   s.boosting = false;
   s.steer = 0;
+  s.resetCount += 1;
 }
 
 export function stepVehicle(s: VehicleState, input: DrivingInput, dt: number): void {
@@ -149,23 +145,10 @@ export function stepVehicle(s: VehicleState, input: DrivingInput, dt: number): v
   }
 
   // --- Integrate position ---
+  // Track-boundary collision is applied separately by the caller via
+  // constrainToTrack(), so this model stays free of any specific track shape.
   s.posX += s.velX * dt;
   s.posZ += s.velZ * dt;
-
-  // --- Soft road walls ---
-  if (s.posX > X_LIMIT) {
-    s.posX = X_LIMIT;
-    if (s.velX > 0) s.velX *= -0.2;
-  } else if (s.posX < -X_LIMIT) {
-    s.posX = -X_LIMIT;
-    if (s.velX < 0) s.velX *= -0.2;
-  }
-
-  // Reaching either end auto-resets to the start line (also rescues a stuck car).
-  if (s.posZ > Z_LIMIT || s.posZ < -Z_LIMIT) {
-    resetVehicle(s);
-    return;
-  }
 
   s.speed = s.velX * Math.sin(s.heading) + s.velZ * Math.cos(s.heading);
 }

@@ -1,13 +1,13 @@
 import { useRef } from "react";
 import { Lighting, SceneFog } from "./world/Lighting";
-import { TestTrack } from "./world/TestTrack";
+import { RaceTrack } from "./track/RaceTrack";
 import { Environment } from "./world/Environment";
 import { CarController } from "./vehicles/CarController";
 import { ChaseCamera } from "./camera/ChaseCamera";
 import { createVehicleState, type VehicleState } from "./vehicles/vehiclePhysics";
 
 /**
- * The full 3D game world: background, fog, lighting, the test track, the neon
+ * The full 3D game world: background, fog, lighting, the race circuit, the neon
  * skyline, the driveable car, and the chase camera. The shared vehicle state is
  * created here and handed to both the controller (writes) and camera (reads).
  */
@@ -22,7 +22,7 @@ export function GameRoot({ carColor }: { carColor?: string }) {
       <Lighting />
       <ChaseCamera vehicle={vehicle} />
 
-      <TestTrack />
+      <RaceTrack />
       <Environment />
       <CarController vehicle={vehicle} color={carColor} />
     </>

@@ -8,6 +8,10 @@ import {
   isWebGLAvailable,
 } from "@/game/WebGLFallback";
 import { GameHUD } from "@/ui/hud/GameHUD";
+import { RaceManager } from "@/game/race/RaceManager";
+import { RaceHUD } from "@/ui/race/RaceHUD";
+import { Countdown } from "@/ui/race/Countdown";
+import { RaceCompleteScreen } from "@/ui/race/RaceCompleteScreen";
 
 const CAR_COLORS: Record<string, string> = {
   "phantom-gt": "#00e5ff",
@@ -79,15 +83,13 @@ export function GameScreen() {
         </div>
       </div>
 
+      {/* Race lifecycle controller (countdown → racing → finished) */}
+      <RaceManager />
+
       {/* In-game HUD overlay */}
       <div className="absolute inset-0 z-20 pointer-events-none">
-        {/* Top-center: unmissable scene-active banner */}
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 flex items-center gap-2 glass-panel-dark px-5 py-2 rounded-full border border-[#39ff14]/40 shadow-[0_0_14px_rgba(57,255,20,0.35)]">
-          <span className="w-2 h-2 rounded-full bg-[#39ff14] pulse-glow shadow-[0_0_8px_#39ff14]" />
-          <p className="font-mono text-sm uppercase tracking-[0.3em] text-[#39ff14] font-bold">
-            3D Scene Active
-          </p>
-        </div>
+        {/* Top-center: live race readout */}
+        <RaceHUD />
 
         {/* Top-left: Back to Title button */}
         <div className="absolute top-4 left-4 pointer-events-auto">
@@ -112,6 +114,12 @@ export function GameScreen() {
         {/* Speed / nitro readouts + controls cheat-sheet */}
         <GameHUD />
       </div>
+
+      {/* 3 · 2 · 1 · GO overlay */}
+      <Countdown />
+
+      {/* Results overlay (final time, best time, restart / menu) */}
+      <RaceCompleteScreen />
     </div>
   );
 }

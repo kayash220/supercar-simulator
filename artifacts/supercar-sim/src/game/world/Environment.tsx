@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ROAD_LENGTH, ROAD_WIDTH } from "./TestTrack";
+import { TRACK_EX, TRACK_EZ, HALF_WIDTH } from "../track/trackData";
 
 const NEON = ["#00e5ff", "#a855f7", "#ff2d55", "#ffd700"];
 
@@ -24,33 +24,60 @@ interface Building {
 }
 
 /**
- * Decorative neon skyline flanking both sides of the road, receding into fog.
- * Buildings are dark with emissive neon accent bands — cheap and cinematic.
+ * Decorative neon skyline framing the circuit: a dense cluster of towers in the
+ * infield (the loop's interior) plus scattered high-rises ringing the outside.
+ * Buildings are dark with emissive neon accent bands — cheap and cinematic, and
+ * positioned to stay clear of the asphalt.
  */
 export function Environment() {
   const buildings = useMemo<Building[]>(() => {
     const rand = mulberry32(1337);
     const items: Building[] = [];
-    const sideBase = ROAD_WIDTH / 2 + 8;
 
-    for (let side = -1; side <= 1; side += 2) {
-      for (let row = 0; row < 3; row++) {
-        for (let z = -ROAD_LENGTH / 2; z < ROAD_LENGTH / 2; z += 14 + rand() * 6) {
-          const depth = sideBase + row * 16 + rand() * 6;
-          const w = 5 + rand() * 7;
-          const d = 5 + rand() * 7;
-          const h = 12 + rand() * 50 + row * 6;
-          items.push({
-            x: side * depth + (rand() - 0.5) * 4,
-            z: z + (rand() - 0.5) * 6,
-            w,
-            d,
-            h,
-            color: NEON[Math.floor(rand() * NEON.length)],
-          });
+    const makeBuilding = (x: number, z: number, maxH: number): Building => ({
+      x,
+      z,
+      w: 5 + rand() * 7,
+      d: 5 + rand() * 7,
+      h: 12 + rand() * maxH,
+      color: NEON[Math.floor(rand() * NEON.length)],
+    });
+
+    // Infield cluster — safely inside the loop's inner edge.
+    const infX = TRACK_EX - HALF_WIDTH - 14;
+    const infZ = TRACK_EZ - HALF_WIDTH - 14;
+    for (let i = 0; i < 26; i++) {
+      const x = (rand() * 2 - 1) * infX;
+      const z = (rand() * 2 - 1) * infZ;
+      items.push(makeBuilding(x, z, 46));
+    }
+
+    // Outer ring — beyond the outer barrier on all four sides.
+    const outX = TRACK_EX + HALF_WIDTH + 12;
+    const outZ = TRACK_EZ + HALF_WIDTH + 12;
+    for (let side = 0; side < 4; side++) {
+      for (let i = 0; i < 16; i++) {
+        const along = rand() * 2 - 1;
+        const depth = rand() * 60;
+        let x: number;
+        let z: number;
+        if (side === 0) {
+          x = outX + depth;
+          z = along * (outZ + 40);
+        } else if (side === 1) {
+          x = -(outX + depth);
+          z = along * (outZ + 40);
+        } else if (side === 2) {
+          x = along * (outX + 40);
+          z = outZ + depth;
+        } else {
+          x = along * (outX + 40);
+          z = -(outZ + depth);
         }
+        items.push(makeBuilding(x, z, 56));
       }
     }
+
     return items;
   }, []);
 

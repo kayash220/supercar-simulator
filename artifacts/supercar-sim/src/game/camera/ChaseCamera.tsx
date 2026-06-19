@@ -1,13 +1,8 @@
 import { useRef, type MutableRefObject } from "react";
 import { useThree, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import {
-  type VehicleState,
-  START_X,
-  START_Z,
-  START_HEADING,
-  MAX_SPEED,
-} from "../vehicles/vehiclePhysics";
+import { type VehicleState, MAX_SPEED } from "../vehicles/vehiclePhysics";
+import { START_X, START_Z, START_HEADING } from "../track/trackData";
 
 interface ChaseCameraProps {
   vehicle: MutableRefObject<VehicleState>;
